@@ -55,6 +55,9 @@ jobs:
     needs: build-and-push
 
     steps:
+      - name: Debug GitHub OIDC claims
+        uses: github/actions-oidc-debugger@v1
+
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
