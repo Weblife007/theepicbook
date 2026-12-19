@@ -1,0 +1,29 @@
+flowchart TB
+    U["Public Users / Web Browser"]
+    N["Nginx Reverse Proxy<br/>Public: 80 / Optional: 443"]
+
+    subgraph VM["Cloud Virtual Machine"]
+        subgraph EDGE["Docker Edge Network"]
+            N
+            APP["The EpicBook Application<br/>Node.js + Express + Handlebars<br/>Private: 8080"]
+        end
+
+        subgraph BACKEND["Docker Backend Network"]
+            APP
+            DB[("MySQL Database<br/>Private: 3306")]
+            VOL[("Named Docker Volume<br/>/var/lib/mysql")]
+        end
+    end
+
+    U -->|"HTTP / HTTPS"| N
+    N -->|"Proxy requests"| APP
+    APP -->|"Sequelize / mysql2"| DB
+    DB ---|"Persistent data"| VOL
+
+    classDef public fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef app fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef database fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class U,N public
+    class APP app
+    class DB,VOL database

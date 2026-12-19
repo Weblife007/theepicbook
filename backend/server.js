@@ -9,9 +9,22 @@ const db = require("./models");
 const PORT = process.env.PORT || 8080;
 
 const app = express();
+// Health check endpoint
+app.get("/health", async (req, res) => {
+  try {
+    await db.sequelize.authenticate();
 
-// Serve static content for the app from the "public" directory in the application directory.
-app.use(express.static("public"));
+    res.status(200).json({
+      status: "healthy",
+      database: "connected"
+    });
+  } catch (error) {
+    res.status(503).json({
+      status: "unhealthy",
+      database: "disconnected"
+    });
+  }
+});
 
 // Parse application body
 app.use(express.urlencoded({ extended: true }));

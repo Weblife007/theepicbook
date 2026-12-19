@@ -1,2 +1,11 @@
 node_modules
 .DS_Store
+
+# Local environment variables
+.env
+
+# Local database backups
+backups/
+
+# Runtime application and proxy logs
+logs/

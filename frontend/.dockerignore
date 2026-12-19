@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+node_modules
+npm-debug.log
+Dockerfile*
+.dockerignore
+coverage
+logs
+*.log
+.DS_Store
